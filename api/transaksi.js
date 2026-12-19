@@ -16,16 +16,25 @@ const readAll_ = async sheets => {
   const r = await sheets.spreadsheets.values.get({
     spreadsheetId: process.env.SHEET_ID,
     range: `${SHEET_DATA}!A:H`,
+    valueRenderOption: 'UNFORMATTED_VALUE', // angka mentah, bukan "Rp56.446.000"
+    dateTimeRenderOption: 'FORMATTED_STRING', // tanggal tetap string, bukan serial number
   });
   return r.data.values || [];
 };
 
+// Nilai numerik aman: "Rp56.446.000" → 56446000; biarkan apa adanya kalau bukan angka
+const num_ = v => {
+  if (typeof v === 'number') return v;
+  const n = Number(String(v).replace(/[^0-9.-]/g, ''));
+  return isNaN(n) ? v : n;
+};
+
 const toObj_ = r => ({
-  id: r[0],
+  id: num_(r[0]),
   tanggal: fmtDate_(r[1]),
   jenis: r[2],
   kategori: r[3],
-  jumlah: r[4],
+  jumlah: num_(r[4]),
   metode: r[5],
   deskripsi: r[6],
   file: r[7] || '',
