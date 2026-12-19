@@ -1,0 +1,561 @@
+  <!-- ===== CUSTOM STYLES ===== -->
+  <style>
+  /* =========================================================
+    ROOT VARIABLES
+  ========================================================= */
+  :root {
+    --font-family: 'Poppins', sans-serif;
+    --font-size: 14px;
+    --color-text: #2f3640;
+    --color-muted: #999;
+    --color-border: #ccc;
+    --color-primary: #4e73df;
+    --color-primary-hover: #3a5ecb;
+    --color-info: #36b9cc;
+    --color-info-hover: #2da5b7;
+    --color-success: #1cc88a;
+    --color-success-hover: #17a673;
+    --color-danger: #e74a3b;
+    --color-danger-hover: #cf3b2c;
+    --gradient-primary: linear-gradient(135deg, #4e73df, #36b9cc);
+    --gradient-bg: linear-gradient(135deg, #e0f0ff, #c0dfff);
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.1);
+    --shadow-md: 0 6px 18px rgba(0,0,0,0.1);
+    --radius-sm: 0.5rem;
+    --radius-md: 1rem;
+  }
+
+  /* =========================================================
+    GLOBAL STYLES
+  ========================================================= */
+  body {
+    font-family: var(--font-family);
+    background: var(--gradient-bg);
+    color: var(--color-text);
+    font-size: var(--font-size);
+    min-height: 100vh;
+  }
+
+  h3 {
+    color: #273c75;
+    font-weight: 600;
+  }
+
+  /* =========================================================
+    HEADER
+  ========================================================= */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-info));
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  .header img.logo {
+    width: 50px;
+    border-radius: 8px;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .header-title {
+    text-align: center;
+  }
+
+  .header-title h3,
+  .header-title p {
+    margin: 0;
+    color: #fff;
+  }
+
+  .logo-wrapper {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: 0.5rem;
+  }
+
+  .logo-wrapper img.logo {
+    position: static; /* hilangkan positioning absolut di sini */
+    transform: none;
+  }
+
+  .logo-text {
+    color: #ffcc00;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    white-space: nowrap; /* supaya teks tidak turun baris */
+  }
+
+  /* =========================================================
+    FILTER & ACTIONS
+  ========================================================= */
+  .filter-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (min-width: 992px) {
+    .filter-actions {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
+  .filter-actions #filterPeriode {
+    flex: 0 1 auto;
+    max-width: 200px;
+    min-width: 140px;
+  }
+
+  .filter-actions #totalInfo {
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-weight: 600;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+
+  .filter-actions .top-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .filter-actions .top-actions .btn {
+    flex: 1 1 auto;
+    min-width: 90px;
+    font-weight: 500;
+  }
+
+  .filter-actions .top-actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* =========================================================
+    FORM & INPUT ELEMENTS
+  ========================================================= */
+  select option[disabled][selected],
+  select:invalid { color: var(--color-muted); }
+
+  select option { color: #000; }
+
+  input[type="date"] { color: var(--color-muted); }
+  input[type="date"]:valid { color: #000; }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted) !important;
+    opacity: 1 !important;
+  }
+
+  input.form-control,
+  select.form-select,
+  textarea {
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    /* padding: 0.5rem 1.5rem 0.5rem 0.75rem; */
+    font-size: 0.9rem;
+    transition: all 0.3s;
+  }
+
+  input.form-control:focus,
+  select.form-select:focus,
+  textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(78,115,223,0.3);
+  }
+
+  /* =========================================================
+    BUTTONS
+  ========================================================= */
+  .btn {
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+
+  .btn-primary { background: var(--color-primary); border: none; }
+  .btn-primary:hover { background: var(--color-primary-hover); }
+
+  .btn-info { background: var(--color-info); border: none; }
+  .btn-info:hover { background: var(--color-info-hover); }
+
+  .btn-success { background: var(--color-success); border: none; }
+  .btn-success:hover { background: var(--color-success-hover); }
+
+  .btn-danger { background: var(--color-danger); border: none; }
+  .btn-danger:hover { background: var(--color-danger-hover); }
+
+  .btn-outline-secondary:hover { background: #e2e6ea; }
+
+  /* =========================================================
+    DATATABLE STYLING
+  ========================================================= */
+  .table-responsive { 
+    overflow-x: auto; 
+    -webkit-overflow-scrolling: touch; 
+  }
+
+  table.dataTable th,
+  table.dataTable td {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0.35rem 0.5rem;
+    text-align: left !important;
+    line-height: 1.15;
+    color: #555;
+  }
+
+  table.dataTable th {
+    background: linear-gradient(135deg, #4e73df, #36b9cc);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: none;
+    padding: 0.5rem 0.5rem;
+  }
+
+  table.dataTable td { font-weight: 400; }
+
+  /* Tombol aksi transparan + hover */
+  table.dataTable td .btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.85rem;
+    line-height: 1;
+    height: auto;
+    margin: 0;
+    background-color: transparent;
+    border: none;
+    color: inherit;
+    transition: all 0.3s;
+  }
+
+  table.dataTable td .btn-sm + .btn-sm { margin-left: 0.25rem; }
+
+  table.dataTable td .btn-sm i { font-size: 0.95rem; transition: color 0.3s; }
+
+  table.dataTable td .btn-sm.btn-warning:hover {
+    background-color: #ffc107;
+    color: #fff;
+  }
+
+  table.dataTable td .btn-sm.btn-warning:hover i { color: #fff; }
+
+  table.dataTable td .btn-sm.btn-danger:hover {
+    background-color: #e74a3b;
+    color: #fff;
+  }
+
+  table.dataTable td .btn-sm.btn-danger:hover i { color: #fff; }
+
+  /* Responsive Table */
+  @media (max-width: 768px) {
+    table.dataTable th,
+    table.dataTable td {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.45rem;
+    }
+
+    table.dataTable td .btn-sm {
+      padding: 0.15rem 0.35rem;
+      font-size: 0.8rem;
+    }
+
+    table.dataTable td .btn-sm i {
+      font-size: 0.85rem;
+    }
+  }
+
+  /* =========================================================
+    MODALS
+  ========================================================= */
+  .modal-dialog { width: 100%; }
+  #formModal .modal-dialog { max-width: 500px; }
+  #detailModal .modal-dialog,
+  .custom-modal-width { max-width: 70%; }
+
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-header {
+    border-bottom: none;
+    flex-shrink: 0;
+    padding: 1rem 1.5rem;
+    color: #fff;
+    background: var(--gradient-primary);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+
+  .modal-header .modal-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .modal-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+    max-height: 70vh;
+  }
+
+  .modal-footer {
+    flex-shrink: 0;
+    border-top: none;
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(90deg, #f1f3f6, #e0e6f2);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.05);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+  }
+
+  .modal-footer .btn {
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+  }
+
+  .modal-footer .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  }
+
+  /* =========================================================
+    CARD
+  ========================================================= */
+  .summary-card {
+    border: none;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .summary-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .summary-card:hover::before { opacity: 1; }
+
+  .summary-card:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+  }
+
+  .summary-card h4 {
+    transition: color 0.3s ease, transform 0.3s ease;
+  }
+
+  .summary-card:hover h4 {
+    transform: scale(1.05);
+    color: #fff;
+  }
+
+  /* =========================================================
+    RESPONSIVE: MOBILE
+  ========================================================= */
+  @media (max-width: 768px) {
+    /* Modal center dan full responsif */
+    #formModal .modal-dialog,
+    #detailModal .modal-dialog,
+    .custom-modal-width {
+      max-width: 95% !important;
+      width: 95% !important;
+      margin: 0 auto !important;
+    }
+
+    .modal-header { padding: 0.75rem 1rem !important; }
+    .modal-body { padding: 1rem !important; max-height: 60vh !important; }
+    .modal-footer { padding: 0.5rem 1rem !important; }
+
+    /* Filter actions */
+    .filter-actions {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+
+    .filter-actions #filterPeriode,
+    .filter-actions #totalInfo,
+    .filter-actions .top-actions,
+    .filter-actions .top-actions .btn {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: unset !important;
+      flex: 1 1 100% !important;
+    }
+
+    .filter-actions #filterPeriode select { width: 100% !important; }
+    .filter-actions #totalInfo {
+      font-size: 0.9rem;
+      padding: 0.75rem;
+      text-align: center;
+    }
+
+    .filter-actions .top-actions {
+      flex-direction: column !important;
+      gap: 0.5rem;
+    }
+
+    /* Table font lebih kecil */
+    table.dataTable th,
+    table.dataTable td {
+      font-size: 0.8rem !important;
+    }
+
+    /* Hide header logo */
+    .header img.logo, .logo-text { display: none !important; }
+  }
+
+  /* =========================================================
+    MODAL
+  ========================================================= */
+  .modal.fade .modal-dialog {
+    transform: translateY(-50px) scale(0.95);
+    opacity: 0;
+    transition: all 0.4s ease;
+  }
+
+  .modal.fade.show .modal-dialog {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  @media (max-width: 768px) {
+    .container {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    body {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    .card, .filter-actions {
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+
+  /* Tooltip custom */
+  .custom-tooltip .tooltip-inner {
+    background: linear-gradient(135deg, #e74a3b, #f39c12); /* gradien merah-ke-oranye */
+    color: #fff;                 /* teks putih */
+    font-size: 0.85rem;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25); /* shadow tipis */
+  }
+
+  .custom-tooltip .tooltip-arrow::before {
+    border-top-color: #e74a3b; /* panah merah */
+  }
+
+  /* Rata kanan kolom Jumlah (Rp) */
+table.dataTable td:nth-child(5),
+table.dataTable th:nth-child(5) {
+  text-align: right !important;
+}
+
+/* =========================================================
+   CENTER SEARCH & JUMLAH BARIS DATATABLE
+========================================================= */
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  float: none !important;
+  text-align: center !important;
+}
+
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper .dataTables_length select {
+  width: auto;
+  display: inline-block;
+}
+
+.dataTables_wrapper .dataTables_filter {
+  margin-top: 6px;
+}
+
+/* =========================================================
+   TABEL UTAMA – CENTER FILTER & SEARCH SAJA
+========================================================= */
+
+/* wrapper khusus tabel utama */
+#tabelData_wrapper .dataTables_length,
+#tabelData_wrapper .dataTables_filter {
+  float: none !important;
+  text-align: center !important;
+}
+
+/* rapikan label + input */
+#tabelData_wrapper .dataTables_length label,
+#tabelData_wrapper .dataTables_filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 0;
+}
+
+/* ukuran input tetap natural */
+#tabelData_wrapper .dataTables_filter input,
+#tabelData_wrapper .dataTables_length select {
+  width: auto;
+  display: inline-block;
+}
+
+/* jarak antar elemen */
+#tabelData_wrapper .dataTables_filter {
+  margin-top: 6px;
+}
+
+
+  </style>

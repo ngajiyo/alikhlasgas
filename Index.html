@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>💰 Laporan Keuangan</title>
+
+  <!-- ===== CSS & ICONS ===== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.datatables.net/v/bs5/jszip-3.10.1/dt-2.3.4/b-3.2.5/b-html5-3.2.5/r-3.0.7/datatables.min.css" rel="stylesheet">
+
+  <!-- ===== JS LIBRARIES ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/v/bs5/jszip-3.10.1/dt-2.3.4/b-3.2.5/b-html5-3.2.5/r-3.0.7/datatables.min.js"></script>
+
+`<?!= include("Style"); ?>
+
+</head>
+
+<body class="p-2">
+  <div class="container">
+    <!-- ===== HEADER ===== -->
+    <div class="header">
+      <div class="logo-wrapper">
+        <img src="https://drive.google.com/thumbnail?id=1nGLifMcSpAk5x8Ckb1K_Hmy5r91YLJIO&sz=w1000" class="logo" alt="Logo" />
+        <h5 class="logo-text fw-semibold mb-0">Hery Story</h5>
+      </div>
+
+      <div class="header-title">
+        <h3><i class="fa-solid fa-coins me-2 text-warning"></i>Uang Masuk & Keluar</h3>
+        <p>Ringkasan catatan keuangan Anda</p>
+      </div>
+    </div>
+
+    <!-- ===== FILTER & ACTIONS ===== -->
+    <div class="filter-actions">
+      <select id="filterPeriode" class="form-select shadow-sm mb-1 mb-md-0">
+        <option value="all">Semua Data</option>
+        <option value="bulanan">Bulan Ini</option>
+        <option value="tahunan">Tahun Ini</option>
+      </select>
+
+      <div id="totalInfo">Total Saldo: Rp 0</div>
+
+      <div class="top-actions">
+        <button class="btn btn-success" id="btnExport"><i class="bi bi-file-earmark-excel-fill me-1"></i> Export</button>
+        <button class="btn btn-info" data-bs-toggle="modal" data-bs-target="#detailModal"><i class="bi bi-bar-chart-fill me-1"></i> Detail</button>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#formModal"><i class="bi bi-plus-circle me-1"></i> Tambah</button>
+      </div>
+    </div>
+
+    <!-- ===== DATA TABLE CARD ===== -->
+    <div class="card p-2 shadow-sm">
+      <div class="table-responsive">
+        <table id="tabelData" class="table table-striped table-bordered align-middle mb-0"></table>
+      </div>
+    </div>
+
+    <!-- ===== FORM MODAL (Tambah) ===== -->
+    <div class="modal fade" id="formModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content d-flex flex-column shadow-lg">
+          <div class="modal-header py-3">
+            <h4 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-journal-text fs-3" style="color:#fff;"></i>
+              Tambah/Edit Catatan
+            </h4>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body flex-grow-1 overflow-auto">
+            <form id="transaksiForm">
+              <input type="hidden" id="idTransaksi">
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-calendar-date me-1" style="color:#f39c12;"></i> Tanggal
+                </label>
+                <input type="text" id="tanggal" class="form-control" placeholder="Pilih tanggal" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" required>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-arrow-left-right me-1" style="color:#1abc9c;"></i> Jenis
+                </label>
+                <select id="jenis" class="form-select" required>
+                  <option value="" disabled selected>Pilih jenis transaksi</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-tags me-1" style="color:#9b59b6;"></i> Kategori
+                </label>
+                <select id="kategori" class="form-select" required>
+                  <option value="" disabled selected>Pilih kategori</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-cash-stack me-1" style="color:#27ae60;"></i> Jumlah (Rp)
+                </label>
+                <input type="text" id="jumlah" inputmode="numeric" class="form-control" placeholder="Masukkan jumlah" required>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-credit-card me-1" style="color:#e74a3b;"></i> Metode Pembayaran
+                </label>
+                <select id="metode" class="form-select" required>
+                  <option value="" disabled selected>Pilih metode pembayaran</option>
+                </select>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-paperclip me-1" style="color:#8e44ad;"></i> Upload File (opsional)
+                </label>
+                <input type="file" id="fileUpload" class="form-control" accept=".jpg,.jpeg,.png,.pdf,.doc,.docx,.xls,.xlsx">
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label mb-1">
+                  <i class="bi bi-chat-text me-1" style="color:#3498db;"></i> Deskripsi
+                </label>
+                <textarea id="deskripsi" class="form-control" rows="2" placeholder="Tambahkan deskripsi (opsional)"></textarea>
+              </div>
+
+            </form>
+          </div>
+          <div class="modal-footer justify-content-center py-2">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button class="btn btn-primary" id="btnSimpan">Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== DETAIL MODAL ===== -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered custom-modal-width">
+        <div class="modal-content d-flex flex-column shadow-lg">
+          <div class="modal-header py-3">
+            <h4 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-graph-up fs-3" style="color:#fff;"></i>
+              Detail Catatan
+            </h4>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body flex-grow-1 overflow-auto">
+
+            <!-- Filter & Export -->
+            <div class="p-3 mb-3 shadow-lg rounded-3" style="background: #fff;">
+              <div class="row align-items-end g-2">
+                <div class="col-12 col-md-4">
+                  <label class="mb-1"><i class="bi bi-calendar-date me-1"></i>Tanggal Awal</label>
+                  <input type="text" id="tglAwal" class="form-control" placeholder="Pilih tanggal awal" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" required>
+                </div>
+                <div class="col-12 col-md-4">
+                  <label class="mb-1"><i class="bi bi-calendar-date me-1"></i>Tanggal Akhir</label>
+                  <input type="text" id="tglAkhir" class="form-control" placeholder="Pilih tanggal akhir" onfocus="this.type='date'" onblur="if(!this.value) this.type='text'" required>
+                </div>
+                <div class="col-6 col-md-2">
+  <label class="mb-1">
+    <i class="bi bi-calendar-month me-1"></i>Bulan
+  </label>
+  <select id="filterBulan" class="form-select">
+    <option value="">Semua</option>
+    <option value="1">Jan</option>
+    <option value="2">Feb</option>
+    <option value="3">Mar</option>
+    <option value="4">Apr</option>
+    <option value="5">Mei</option>
+    <option value="6">Jun</option>
+    <option value="7">Jul</option>
+    <option value="8">Agu</option>
+    <option value="9">Sep</option>
+    <option value="10">Okt</option>
+    <option value="11">Nov</option>
+    <option value="12">Des</option>
+  </select>
+</div>
+
+<div class="col-6 col-md-2">
+  <label class="mb-1">
+    <i class="bi bi-calendar me-1"></i>Tahun
+  </label>
+  <select id="filterTahun" class="form-select">
+    <option value="">Semua</option>
+  </select>
+</div>
+
+
+
+
+
+                <div class="col-12 col-md-4 ms-auto d-flex justify-content-end">
+                  <button class="btn btn-success w-100 h-100" id="btnExportDetail">
+                    <i class="bi bi-file-earmark-excel-fill me-1"></i> Excel
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row text-center mb-3 g-3">
+              <div class="col">
+                <div class="card summary-card bg-success text-white">
+                  <div class="card-body py-3">
+                    <h6 class="fw-semibold opacity-75 mb-1">Total Pemasukan</h6>
+                    <h4 id="cardPemasukan" class="mb-0">Rp 0</h4>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card summary-card bg-danger text-white">
+                  <div class="card-body py-3">
+                    <h6 class="fw-semibold opacity-75 mb-1">Total Pengeluaran</h6>
+                    <h4 id="cardPengeluaran" class="mb-0">Rp 0</h4>
+                  </div>
+                </div>
+              </div>
+              <div class="col">
+                <div class="card summary-card bg-primary text-white">
+                  <div class="card-body py-3">
+                    <h6 class="fw-semibold opacity-75 mb-1">Sisa Saldo Periode ini</h6>
+                    <h4 id="cardSaldo" class="mb-0">Rp 0</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <hr class="filter-divider">
+
+            <!-- Detail Table -->
+            <div class="table-responsive">
+              <table id="detailTable" class="table table-striped table-bordered"></table>
+            </div>
+
+          </div>
+          <div class="modal-footer justify-content-center py-2">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <?!= include("Script"); ?>
+</body>
+</html>
